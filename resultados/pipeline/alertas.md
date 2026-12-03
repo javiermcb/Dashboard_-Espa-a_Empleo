@@ -1,4 +1,4 @@
-# Alertas RRHH 360 · 2026-12-02 03:07 UTC
+# Alertas RRHH 360 · 2026-12-03 08:03 UTC
 
 ## Avisos
 
@@ -13,6 +13,10 @@
 - **Paro EPA: subida interanual** · Girona: 33,4 mil parados, +25,6 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **Paro EPA: subida interanual** · Bizkaia: 51,2 mil parados, +25,2 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **Paro EPA: subida interanual** · A Coruña: 43,8 mil parados, +19,7 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
+
+## Datos nuevos
+
+- **fact_ss_afiliacion** · Nuevo periodo 2026-11-01 (antes: 2026-10-01)
 
 ## Seguimiento
 
