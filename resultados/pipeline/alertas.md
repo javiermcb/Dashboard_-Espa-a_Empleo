@@ -1,4 +1,4 @@
-# Alertas RRHH 360 · 2026-12-04 15:23 UTC
+# Alertas RRHH 360 · 2026-12-07 20:02 UTC
 
 ## Avisos
 
