@@ -16,11 +16,12 @@ AQUI = Path(__file__).resolve().parent
 
 base.arrancar(
     titulo="Dashboard 3",
-    tablas=["dim_territorio", "fact_fundae", "mart_oportunidad_ccaa", "fact_sepe_demandantes_nivel", "fact_sepe_contratos_nivel"],
+    tablas=["dim_territorio", "fact_fundae", "mart_oportunidad_ccaa", "mart_ocupados_ccaa", "fact_sepe_demandantes_nivel", "fact_sepe_contratos_nivel"],
     icono="📊",
     menu={
         "Dashboard 3": [
             st.Page(str(AQUI / "paginas" / "inicio.py"), title="Inicio", icon=":material/home:", default=True),
+            st.Page(str(AQUI / "paginas" / "complementaria.py"), title="Información complementaria", icon=":material/library_books:"),
         ],
         "Datos": [
             base.comun("como_leer", "Cómo leer estos datos", ":material/menu_book:"),

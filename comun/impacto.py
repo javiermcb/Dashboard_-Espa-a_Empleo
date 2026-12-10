@@ -268,15 +268,15 @@ def _separar(valores, minimo):
     return out
 
 
-def lineas_etiquetadas(df, x, y, serie, fmt=",.1f", x_fmt="%Y", orden_series=None, cero=False, alto=300, titulo_y=None, resaltar=None):
+def lineas_etiquetadas(df, x, y, serie, fmt=",.1f", x_fmt="%Y", orden_series=None, cero=False, alto=300, titulo_y=None, resaltar=None, paleta=None):
     """Líneas con el valor al final de cada una (el punto final lleva el color de la serie; el texto, tinta normal) y cruceta
     con todos los valores. Si dos finales están muy cerca, sus etiquetas se separan. `resaltar`: serie que va en dorado y
-    más gruesa (p. ej. el total o la referencia); el resto, en la paleta."""
+    más gruesa (p. ej. el total o la referencia); el resto, en la paleta (o en `paleta`, una lista de colores, si se quiere evitar parecidos con el dorado)."""
     if df.empty:
         st.info("Sin datos en esta carga.")
         return
     series = orden_series or sorted(df[serie].dropna().unique().tolist())
-    otros = iter([c for c in g.PALETA if c != ORO])
+    otros = iter(paleta or [c for c in g.PALETA if c != ORO])
     rango = [ORO if s == resaltar else next(otros) for s in series]
     color = alt.Color(f"{serie}:N", scale=alt.Scale(domain=series, range=rango), legend=alt.Legend(orient="top", title=None))
     base = alt.Chart(df).encode(x=alt.X(f"{x}:T", title=None, axis=alt.Axis(format=x_fmt, tickCount={"interval": "year", "step": 1})))
