@@ -1,10 +1,10 @@
 tabla;filas;desde;hasta;sin_territorio
 fact_sepe_paro_municipio;764507;2019-01-01;2026-11-01;0
 fact_sepe_contratos_municipio;764507;2019-01-01;2026-11-01;0
-fact_sepe_demandantes_municipio;666925;2019-01-01;2026-11-01;0
+fact_sepe_demandantes_municipio;675032;2019-01-01;2026-01-01;0
 fact_ss_afiliacion;1715844;2009-01-01;2026-11-01;0
 fact_cpd_actividad;441;2025-01-01;2026-09-01;0
-fact_convenios;35;2013;2026;0
+fact_convenios;36;2013;2026;0
 fact_accidentes;63;2026-09-01;2026-09-01;0
 fact_ett_mensual;775;2016-01-01;2026-09-01;0
 fact_ett_territorio;126;2026-09-01;2026-09-01;0
