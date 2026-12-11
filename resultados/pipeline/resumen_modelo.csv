@@ -1,15 +1,15 @@
 tabla_id;tema;datos;series;fecha_min;fecha_max;periodicidad;niveles_territorio;pct_valor_nulo;hay_territorio_sin_resolver
 10888;MYH: brecha salarial de género por edad;90;6;2009-01-01;2023-01-01;Anual;N;1.1;false
 10891;MYH: brecha salarial de género por tipo de jornada;30;2;2009-01-01;2023-01-01;Anual;N;0.0;false
-13913;Sociedades mercantiles constituidas por CCAA y provincia;37248;160;1995-01-01;2026-09-01;Mensual;C,N;0.0;false
-13915;Sociedades mercantiles disueltas por CCAA y provincia;18624;80;1995-01-01;2026-09-01;Mensual;C,N;0.0;false
+13913;Sociedades mercantiles constituidas por CCAA y provincia;37408;160;1995-01-01;2026-10-01;Mensual;C,N;0.0;false
+13915;Sociedades mercantiles disueltas por CCAA y provincia;18704;80;1995-01-01;2026-10-01;Mensual;C,N;0.0;false
 28191;EAES: medias y percentiles por sexo y CCAA;5508;324;2008-01-01;2024-01-01;Anual;N,C;0.0;false
 36846;EES 2022: salario por sexo y gran grupo de ocupación (CNO-11);3762;3762;2022-01-01;2022-01-01;Puntual;N,C;21.4;false
 36858;EES 2022: salario medio por CCAA, sexo, sector y tipo de contrato;684;684;2022-01-01;2022-01-01;Puntual;C,N;16.4;false
 36861;EES 2022: salario medio por CCAA, sexo, sector y antigüedad;1596;1596;2022-01-01;2022-01-01;Puntual;C,N;21.6;false
 37624;IPT: índices por ocupación;306;18;2008-01-01;2024-01-01;Anual;N;2.9;false
 37630;IPT: índices por CCAA;612;36;2008-01-01;2024-01-01;Anual;N,C;2.9;false
-39374;DIRCE: empresas por provincia y estrato de asalariados;4134;689;2020-01-01;2025-01-01;Anual;P,N;0.0;false
+39374;DIRCE: empresas por provincia y estrato de asalariados;4823;689;2020-01-01;2026-01-01;Anual;P,N;0.0;false
 49508;ODS 8.6.1: jóvenes de 15 a 24 años que ni estudian ni trabajan, por sexo (%);18;0;2020-01-01;2025-01-01;Anual;;0.0;true
 59513;Jóvenes de 15 a 29 años que ni estudian ni trabajan, por sexo (%);33;0;2015-01-01;2025-01-01;Anual;;0.0;true
 59514;Jóvenes de 15 a 29 años que ni estudian ni trabajan, por nacionalidad (%);33;0;2015-01-01;2025-01-01;Anual;;0.0;true
