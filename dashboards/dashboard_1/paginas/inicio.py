@@ -4,10 +4,9 @@ import streamlit as st
 from comun import datos, graficos as g, impacto as im, relato as r
 
 r.estilo()
-st.title("Mapa país: jóvenes NEET en España")
-st.caption("Jóvenes de 15 a 29 años que ni estudian ni trabajan (NEET), en % de la población de esa edad. Fuente: INE, "
-           "Encuesta de Población Activa (indicadores de los ODS). Es la definición oficial del INE y de Eurostat: 15-29, "
-           "no 16-29.")
+st.title("Generación en pausa: jóvenes que ni estudian ni trabajan (NEET)")
+st.caption("Jóvenes de 15 a 29 años que ni estudian ni trabajan (NEET), en % de la población de esa edad. Es la definición oficial del INE y de "
+           "Eurostat: 15-29, no 16-29. Las cifras de contexto y el ranking animado están en «Información complementaria».")
 
 if not datos.hay("mart_neet"):
     st.info("Esta carga no incluye todavía los datos de NEET.")
@@ -26,163 +25,138 @@ sexo = d15[d15.desglose == "Sexo"].pivot_table(index="anyo", columns="categoria"
 nacion = d15[d15.desglose == "Nacionalidad"].pivot_table(index="anyo", columns="categoria", values="porcentaje").sort_index()
 ccaa_todas = d15[(d15.desglose == "Comunidad autónoma") & (d15.territorio_id != "N00")].copy()
 ccaa_todas["nombre"] = ccaa_todas.nombre.map(g.corto)
-act_u = ccaa_todas[ccaa_todas.anyo == ultimo].sort_values("porcentaje")
-previo = nac.get(ultimo - 1)
 
-# Eurostat (tabla opcional): población, tasa de empleo, NEET por nivel de formación y por urbanización
+# Eurostat (tabla opcional): NEET por nivel de formación y por urbanización
 eu = datos.q("SELECT serie, anyo, sexo, categoria, valor, estado FROM fact_eurostat") if datos.hay("fact_eurostat") else pd.DataFrame()
 
-
-def serie_eu(nombre, categoria="Total", sexo="Total"):
-    """Serie anual de Eurostat (índice: año); vacía si la tabla o la serie no están en la carga."""
-    if eu.empty:
-        return pd.Series(dtype=float)
-    f = eu[(eu.serie == nombre) & (eu.categoria == categoria) & (eu.sexo == sexo)]
-    return f.set_index("anyo").valor.sort_index()
+FUENTE_INE = "INE, Encuesta de Población Activa (indicadores de los ODS)"
+FUENTE_EU = "Eurostat, a partir de la EPA"
+CAUTELA = "Son datos de una encuesta: en las comunidades pequeñas las diferencias de pocos puntos pueden deberse al azar de la muestra."
 
 
-poblacion, empleo = serie_eu("poblacion_16_29"), serie_eu("tasa_empleo_15_29")
-
-# --- la respuesta en una frase ----------------------------------------------------------------------------------
-puntos = []
-if previo is not None:
-    dif = nac[ultimo] - previo
-    puntos.append(f"{'Baja' if dif < 0 else 'Sube'} {g.es(abs(dif), 1)} puntos respecto a {ultimo - 1} ({g.pct(previo)})." if dif
-                  else f"Igual que en {ultimo - 1} ({g.pct(previo)}).")
-maximo = nac.idxmax()
-puntos.append(f"La serie {primero}-{ultimo} tuvo su máximo en {maximo} ({g.pct(nac[maximo])}) y su mínimo en {nac.idxmin()} ({g.pct(nac.min())}).")
-if {"Hombres", "Mujeres"} <= set(sexo.columns) and ultimo in sexo.index:
-    h, m = sexo.loc[ultimo, "Hombres"], sexo.loc[ultimo, "Mujeres"]
-    puntos.append(f"Hombres {g.pct(h)} y mujeres {g.pct(m)} (diferencia de {g.es(abs(h - m), 1)} puntos).")
-if not act_u.empty:
-    puntos.append(f"Por comunidades, de {g.pct(act_u.iloc[0].porcentaje)} en {act_u.iloc[0].nombre} a {g.pct(act_u.iloc[-1].porcentaje)} "
-                  f"en {act_u.iloc[-1].nombre}: {g.es(act_u.iloc[-1].porcentaje - act_u.iloc[0].porcentaje, 1)} puntos de distancia.")
-r.respuesta(f"El {g.pct(nac[ultimo])} de los jóvenes de 15 a 29 años ni estudia ni trabaja ({ultimo})", puntos)
-
-# --- cifras clave con su evolución ------------------------------------------------------------------------------
-tarjetas = [dict(titulo=f"Jóvenes NEET (15-29), {ultimo}", valor=g.pct(nac[ultimo]), delta=im.delta_pp(nac[ultimo], previo), bueno=(nac[ultimo] <= previo) if previo is not None else None,
-                 nota=f"frente a {ultimo - 1}", serie=nac.tolist(), desde=primero, hasta=ultimo)]
-partes = []
-for categoria in ("Hombres", "Mujeres"):
-    if categoria in sexo and ultimo in sexo.index:
-        s_ = sexo[categoria].dropna()
-        p = s_.get(ultimo - 1)
-        partes.append(dict(titulo=f"{categoria}, {ultimo}", valor=g.pct(s_[ultimo]), delta=im.delta_pp(s_[ultimo], p),
-                           bueno=(s_[ultimo] <= p) if p is not None else None, serie=s_.tolist()))
-if partes:
-    tarjetas.append(dict(partes=partes))
-if len(act_u) > 1:
-    brecha = (act_u.porcentaje.max() - act_u.porcentaje.min())
-    tarjetas.append(dict(titulo=f"Distancia entre comunidades, {ultimo}", valor=g.es(brecha, 1, " p.p."),
-                         nota=f"{act_u.iloc[0].nombre} frente a {act_u.iloc[-1].nombre}",
-                         serie=ccaa_todas.groupby("anyo").porcentaje.apply(lambda x: x.max() - x.min()).sort_index().tolist(), desde=primero, hasta=ultimo))
-if not poblacion.empty:
-    pu, pp = poblacion.index.max(), poblacion.get(poblacion.index.max() - 1)
-    tarjetas.insert(0, dict(titulo=f"Población de 16 a 29 años, 1 de enero de {pu}", valor=g.es(poblacion[pu] / 1e6, 2, " M"),
-                            delta=im.delta_rel(poblacion[pu], pp), nota=f"frente a {pu - 1} · {g.es(poblacion[pu])} personas",
-                            serie=poblacion.tolist(), desde=int(poblacion.index.min()), hasta=int(pu)))
-if not empleo.empty:
-    eu_u, ep = empleo.index.max(), empleo.get(empleo.index.max() - 1)
-    tarjetas.insert(1, dict(titulo=f"Tasa de empleo, 15 a 29 años, {eu_u}", valor=g.pct(empleo[eu_u]), delta=im.delta_pp(empleo[eu_u], ep),
-                            bueno=None if ep is None else bool(empleo[eu_u] >= ep), nota=f"frente a {eu_u - 1}",
-                            serie=empleo.tolist(), desde=int(empleo.index.min()), hasta=int(eu_u)))
-im.tarjetas(tarjetas)
-if not poblacion.empty or not empleo.empty:
-    st.caption("Población: INE (vía Eurostat, suma de las edades de 16 a 29). Tasa de empleo: INE, EPA "
-               "(vía Eurostat); Eurostat no publica el grupo 16-29, solo 15-29. Si el último año lleva la marca «d», Eurostat avisa de un cambio de definición.")
-
-# --- 01 mapa y 05 comparativa con la media ----------------------------------------------------------------------
-anyos = sorted(ccaa_todas.anyo.unique(), reverse=True)
-anyo = st.selectbox("Año del mapa y de la comparativa", anyos, index=0)
-act = ccaa_todas[ccaa_todas.anyo == anyo].copy()
-media = nac.get(anyo)
-
-izq, der = st.columns([3, 2])
-with izq:
-    st.subheader("Jóvenes NEET por comunidad autónoma")
-    g.mapa_ccaa(act, "porcentaje", fmt=",.1f", titulo="% jóvenes NEET (15-29)", escala=g.ESCALA)
-with der:
-    st.subheader("Frente a la media de España")
-    if media is not None:
-        dv = act[["nombre", "porcentaje"]].assign(diferencia=act.porcentaje - media)
-        im.divergentes(dv, "nombre", "diferencia", media, fmt="+.1f", titulo=f"Puntos respecto a la media nacional ({g.pct(media)})")
-        st.caption("En dorado, las comunidades por encima de la media nacional; en marino suave, por debajo.")
-
-# --- recorrer los años ------------------------------------------------------------------------------------------
-st.subheader("Recorre los años")
-st.caption("Mueve el deslizante del gráfico: el ranking de comunidades cambia al instante. En dorado, por encima de la media de "
-           "España de ese año; en marino suave, por debajo; en gris claro, la propia media.")
-im.barras_anuales(ccaa_todas[["nombre", "anyo", "porcentaje"]], "nombre", "porcentaje", "anyo", ref=nac.to_dict(), fmt=",.1f",
-                  titulo_val="% jóvenes NEET (15-29)")
-
-# --- dónde y cuándo: mapa de calor ------------------------------------------------------------------------------
-st.subheader("Dónde y cuándo: cada comunidad, año a año")
-calor = ccaa_todas.copy()
-orden = act_u.sort_values("porcentaje", ascending=False).nombre.tolist()
-g.mapa_calor(calor, "nombre", "anyo", "porcentaje", fmt=",.1f", orden_filas=orden, titulo="% jóvenes NEET (15-29)",
-             escala=g.ESCALA_SEMAFORO)
-st.caption(f"Ordenadas por su valor en {ultimo}. En verde, las proporciones más bajas de jóvenes NEET; en rojo, las más altas.")
-
-# --- quién ha mejorado más --------------------------------------------------------------------------------------
-st.subheader("Quién ha mejorado más")
-base_a = st.select_slider("Comparar con el año", options=[a for a in sorted(ccaa_todas.anyo.unique()) if a < ultimo], value=primero)
-dumb = (ccaa_todas[ccaa_todas.anyo == base_a][["nombre", "porcentaje"]].rename(columns={"porcentaje": "antes"})
-        .merge(act_u[["nombre", "porcentaje"]].rename(columns={"porcentaje": "ahora"}), on="nombre"))
-im.mancuernas(dumb, "nombre", "antes", "ahora", base_a, ultimo, titulo="% jóvenes NEET (15-29)")
-if not dumb.empty:
-    cam = dumb.assign(c=dumb.ahora - dumb.antes).sort_values("c")
-    mas, menos = cam.iloc[0], cam.iloc[-1]
-    st.caption(f"Entre {base_a} y {ultimo}, la mayor bajada es la de {mas.nombre} ({g.es(mas.c, 1)} puntos); "
-               f"{'la bajada más pequeña' if menos.c < 0 else 'la mayor subida'} es la de {menos.nombre} ({g.es(menos.c, 1)} puntos). Son datos de una encuesta: en las comunidades pequeñas las diferencias de pocos puntos pueden deberse al azar de la muestra.")
-
-# --- 04 evolución -----------------------------------------------------------------------------------------------
-st.subheader("Evolución")
-series = {"Total": nac, **{k: sexo[k].dropna() for k in ("Hombres", "Mujeres") if k in sexo}}
-ev = pd.concat([s.rename("porcentaje").reset_index().assign(serie=k) for k, s in series.items()], ignore_index=True)
-ev["fecha"] = ev.anyo.astype(str) + "-01-01"
-im.lineas_etiquetadas(ev, "fecha", "porcentaje", "serie", fmt=",.1f", titulo_y="% jóvenes NEET (15-29)", orden_series=list(series), resaltar="Total")
+def lineas(df_ancho, orden, resaltar=None, alto=320):
+    """Líneas de una tabla ancha (índice: año; columnas: series) en % de jóvenes NEET."""
+    largo = df_ancho[orden].reset_index().melt(id_vars="anyo", var_name="serie", value_name="porcentaje").dropna()
+    largo["fecha"] = largo.anyo.astype(str) + "-01-01"
+    im.lineas_etiquetadas(largo[["fecha", "porcentaje", "serie"]], "fecha", "porcentaje", "serie", fmt=",.1f", titulo_y="% jóvenes NEET (15-29)",
+                          orden_series=orden, resaltar=resaltar, alto=alto)
 
 
-# --- nacionalidad -----------------------------------------------------------------------------------------------
-st.subheader("Por nacionalidad")
-if not nacion.empty:
-    nv = nacion.reset_index().melt(id_vars="anyo", var_name="serie", value_name="porcentaje").dropna()
-    nv["fecha"] = nv.anyo.astype(str) + "-01-01"
-    im.lineas_etiquetadas(nv, "fecha", "porcentaje", "serie", fmt=",.1f", titulo_y="% jóvenes NEET (15-29)", alto=280)
-    if ultimo in nacion.index and nacion.loc[ultimo].notna().all():
-        mx = nacion.loc[ultimo].idxmax()
-        st.caption(f"En {ultimo}, el valor más alto es el de «{mx}» ({g.pct(nacion.loc[ultimo, mx])}) y el más bajo el de "
-                   f"«{nacion.loc[ultimo].idxmin()}» ({g.pct(nacion.loc[ultimo].min())}).")
+def extremos(fila):
+    """(categoría más alta, categoría más baja) de una fila de una tabla ancha."""
+    return fila.idxmax(), fila.idxmin()
 
-# --- 02 nivel educativo de los NEET (rosco) y 03 entorno urbano / rural -----------------------------------------
-NIVELES = ["Primaria y primera etapa de secundaria", "Segunda etapa de secundaria y postsecundaria", "Educación superior"]
-izq, der = st.columns(2)
-with izq:
-    st.subheader("Nivel educativo de los NEET")
+
+# =====================================================================================================================
+# 1 · ¿Quiénes son los jóvenes NEET y cómo evoluciona su situación?
+# =====================================================================================================================
+st.header("¿Quiénes son los jóvenes NEET y cómo evoluciona su situación?")
+PERFILES = ["Total nacional", "Sexo", "Nacionalidad", "Nivel educativo", "Entorno"]
+perfil = st.radio("Perfil", PERFILES, horizontal=True, key="perfil")
+
+if perfil == "Total nacional":
+    lineas(pd.DataFrame({"Total": nac}), ["Total"], resaltar="Total")
+    mx = nac.idxmax()
+    cambio = nac[ultimo] - nac[primero]
+    r.conclusion(f"La tasa NEET de 15 a 29 años pasó del {g.pct(nac[primero])} en {primero} al {g.pct(nac[ultimo])} en {ultimo} "
+                 f"({'bajada' if cambio < 0 else 'subida'} de {g.es(abs(cambio), 1)} puntos); el máximo de la serie fue en {mx} ({g.pct(nac[mx])}).")
+    r.fuente(f"{primero}-{ultimo} (media anual)", FUENTE_INE)
+elif perfil == "Sexo":
+    cols = [c for c in ("Total", "Hombres", "Mujeres") if c in sexo]
+    lineas(sexo, cols, resaltar="Total" if "Total" in cols else None)
+    if {"Hombres", "Mujeres"} <= set(sexo.columns) and ultimo in sexo.index:
+        dif = (sexo.Mujeres - sexo.Hombres).dropna()
+        r.conclusion(f"En {ultimo}, la tasa NEET es del {g.pct(sexo.Hombres[ultimo])} en los hombres y del {g.pct(sexo.Mujeres[ultimo])} en las mujeres: "
+                     f"una diferencia de {g.es(abs(dif[ultimo]), 1)} puntos, frente a {g.es(abs(dif[dif.index.min()]), 1)} en {int(dif.index.min())}.")
+    r.fuente(f"{primero}-{ultimo} (media anual)", FUENTE_INE, "Grupo de edad 15-29 en todas las series.")
+elif perfil == "Nacionalidad":
+    if nacion.empty:
+        st.info("Esta carga no incluye todavía la tasa de NEET por nacionalidad.")
+    else:
+        cols = list(nacion.columns)
+        lineas(nacion, cols, alto=320)
+        if ultimo in nacion.index and nacion.loc[ultimo].notna().all():
+            mx, mn = extremos(nacion.loc[ultimo])
+            r.conclusion(f"En {ultimo}, la tasa NEET más alta es la de «{mx}» ({g.pct(nacion.loc[ultimo, mx])}) y la más baja la de «{mn}» ({g.pct(nacion.loc[ultimo, mn])}).")
+        r.fuente(f"{primero}-{ultimo} (media anual)", FUENTE_INE, "Los grupos de población extranjera tienen muestras más pequeñas: conviene leer sus diferencias con cautela.")
+elif perfil == "Nivel educativo":
+    NIVELES = ["Primaria y primera etapa de secundaria", "Segunda etapa de secundaria y postsecundaria", "Educación superior"]
+    CORTO = {NIVELES[0]: "Hasta 1.ª etapa de secundaria", NIVELES[1]: "2.ª etapa de secundaria", NIVELES[2]: "Educación superior"}
     tasa_n = eu[eu.serie == "neet_nivel"].pivot_table(index="anyo", columns="categoria", values="valor") if not eu.empty else pd.DataFrame()
     pob_n = eu[eu.serie == "poblacion_nivel"].pivot_table(index="anyo", columns="categoria", values="valor") if not eu.empty else pd.DataFrame()
     comunes = [a for a in tasa_n.index if a in pob_n.index and set(NIVELES) <= set(tasa_n.columns) and set(NIVELES) <= set(pob_n.columns)]
-    if comunes:
-        a_n = st.select_slider("Año", options=sorted(comunes), value=max(comunes), key="anyo_nivel")
-        nivel = pd.DataFrame({"nivel": NIVELES, "neet": [tasa_n.loc[a_n, n] / 100 * pob_n.loc[a_n, n] for n in NIVELES]})
-        corto_n = {NIVELES[0]: "Hasta 1.ª secundaria", NIVELES[1]: "2.ª secundaria", NIVELES[2]: "Educación superior"}
-        nivel["nivel"] = [f"{corto_n[n]} · {g.pct(v / nivel.neet.sum() * 100, 0)}" for n, v in zip(nivel.nivel, nivel.neet)]
-        im.rosco(nivel, "nivel", "neet", orden=nivel.nivel.tolist(), colores=[g.MARINO, g.ORO, g.MARINO_CLARO], centro=g.es(nivel.neet.sum() / 1e3, 0, " mil"),
-                 sub="jóvenes NEET", fmt=".1%", alto=330)
-        st.caption("Reparto de los NEET de 15 a 29 años por nivel de formación. Es un cálculo propio: la tasa de NEET de cada nivel "
-                   "(Eurostat) por la población de 15-29 de ese nivel (Eurostat). Eurostat no publica este reparto directamente; "
-                   "hay datos desde 2021.")
-    else:
+    if not comunes:
         st.info("Esta carga no incluye todavía el nivel de formación de los NEET.")
-with der:
-    st.subheader("Entorno: ciudad, periferia o rural")
-    urb = eu[eu.serie == "neet_urbanizacion"] if not eu.empty else pd.DataFrame()
-    if not urb.empty:
-        orden_u = ["Ciudades", "Pueblos y periferias", "Zonas rurales"]
-        urb = urb.drop(columns="serie").rename(columns={"categoria": "serie"}).assign(fecha=lambda x: x.anyo.astype(str) + "-01-01")
-        im.lineas_etiquetadas(urb[["fecha", "valor", "serie"]], "fecha", "valor", "serie", fmt=",.1f", titulo_y="% jóvenes NEET (15-29)",
-                              orden_series=[o for o in orden_u if o in set(urb.serie)], alto=330)
-        st.caption("Tasa de NEET (15-29) según el grado de urbanización del lugar de residencia (Eurostat, a partir de la EPA). Son tasas dentro de "
-                   "cada entorno, no un reparto: Eurostat no publica cuántos jóvenes NEET viven en cada uno.")
     else:
+        a_n = st.select_slider("Año", options=sorted(comunes), value=max(comunes), key="anyo_nivel")
+        neet = pd.Series({n: tasa_n.loc[a_n, n] / 100 * pob_n.loc[a_n, n] for n in NIVELES})
+        nivel = pd.DataFrame({"nivel": [CORTO[n] for n in NIVELES], "pct": (neet / neet.sum() * 100).values})
+        g.barras(nivel, "nivel", "pct", fmt=",.1f", titulo_val="% de los jóvenes NEET (15-29)", orden_cat=nivel.nivel.tolist(), alto_fila=30)
+        top = nivel.sort_values("pct", ascending=False).iloc[0]
+        r.conclusion(f"En {a_n}, entre los jóvenes NEET de 15 a 29 años el grupo más numeroso es el de «{top.nivel}» ({g.pct(top.pct)}); "
+                     f"en total, unos {g.es(neet.sum() / 1e3, 0)} mil jóvenes.")
+        r.fuente(f"{a_n} (media anual; desde {min(comunes)})", FUENTE_EU + " (solo España)",
+                 "Es un reparto de los NEET (composición), no la tasa NEET de cada nivel: se calcula como la tasa NEET de cada nivel por la población de 15-29 de ese nivel. "
+                 "Eurostat no publica este reparto directamente.")
+else:
+    urb = eu[eu.serie == "neet_urbanizacion"] if not eu.empty else pd.DataFrame()
+    if urb.empty:
         st.info("Esta carga no incluye todavía la tasa de NEET por entorno.")
+    else:
+        ancho = urb.pivot_table(index="anyo", columns="categoria", values="valor").sort_index()
+        orden = [o for o in ("Ciudades", "Pueblos y periferias", "Zonas rurales") if o in ancho]
+        lineas(ancho, orden)
+        uu = int(ancho.index.max())
+        mx, mn = extremos(ancho.loc[uu, orden])
+        r.conclusion(f"En {uu}, la tasa NEET más alta es la de «{mx}» ({g.pct(ancho.loc[uu, mx])}) y la más baja la de «{mn}» ({g.pct(ancho.loc[uu, mn])}).")
+        r.fuente(f"{int(ancho.index.min())}-{uu} (media anual)", FUENTE_EU + " (solo España)",
+                 "Son tasas dentro de cada entorno, no un reparto: no indican cuántos jóvenes NEET viven en cada uno.")
+
+# =====================================================================================================================
+# 2 · ¿Dónde es mayor la desconexión juvenil y qué territorios han mejorado?
+# =====================================================================================================================
+st.header("¿Dónde es mayor la desconexión juvenil y qué territorios han mejorado?")
+c1, c2 = st.columns(2)
+with c1:
+    medida = st.radio("Medida", ["Tasa", "Evolución"], horizontal=True, key="medida_terr")
+with c2:
+    vista = st.radio("Vista", ["Ranking", "Mapa"] if medida == "Tasa" else ["Cambio entre dos años", "Año a año"], horizontal=True, key=f"vista_terr_{medida}")
+anyos = sorted(ccaa_todas.anyo.unique(), reverse=True)
+
+if medida == "Tasa":
+    anyo = st.selectbox("Año", anyos, index=0, key="anyo_terr")
+    act = ccaa_todas[ccaa_todas.anyo == anyo].copy()
+    media = nac.get(anyo)
+    if vista == "Mapa":
+        g.mapa_ccaa(act, "porcentaje", fmt=",.1f", titulo="% jóvenes NEET (15-29)", escala=g.ESCALA)
+    elif media is not None:
+        dv = act[["nombre", "porcentaje"]].assign(diferencia=act.porcentaje - media)
+        im.divergentes(dv, "nombre", "diferencia", media, fmt="+.1f", titulo=f"Puntos respecto a la media nacional ({g.pct(media)})")
+    ordenado = act.sort_values("porcentaje")
+    if len(ordenado) > 1:
+        alto_, bajo_ = ordenado.iloc[-1], ordenado.iloc[0]
+        r.conclusion(f"En {anyo}, la tasa NEET va del {g.pct(bajo_.porcentaje)} en {bajo_.nombre} al {g.pct(alto_.porcentaje)} en {alto_.nombre}"
+                     + (f" (media nacional: {g.pct(media)})." if media is not None else "."))
+    r.fuente(f"{anyo} (media anual)", FUENTE_INE, CAUTELA + (" En dorado, las comunidades por encima de la media nacional." if vista == "Ranking" else ""))
+else:
+    antes = [a for a in sorted(ccaa_todas.anyo.unique()) if a < ultimo]
+    if vista == "Cambio entre dos años":
+        base_a = st.select_slider("Comparar con el año", options=antes, value=primero, key="base_terr")
+        act_u = ccaa_todas[ccaa_todas.anyo == ultimo]
+        dumb = (ccaa_todas[ccaa_todas.anyo == base_a][["nombre", "porcentaje"]].rename(columns={"porcentaje": "antes"})
+                .merge(act_u[["nombre", "porcentaje"]].rename(columns={"porcentaje": "ahora"}), on="nombre"))
+        im.mancuernas(dumb, "nombre", "antes", "ahora", base_a, ultimo, titulo="% jóvenes NEET (15-29)")
+        if not dumb.empty:
+            cam = dumb.assign(c=dumb.ahora - dumb.antes).sort_values("c")
+            mas, menos = cam.iloc[0], cam.iloc[-1]
+            r.conclusion(f"Entre {base_a} y {ultimo}, la mayor bajada es la de {mas.nombre} ({g.es(mas.c, 1)} puntos); "
+                         f"{'la bajada más pequeña' if menos.c < 0 else 'la mayor subida'} es la de {menos.nombre} ({g.es(menos.c, 1)} puntos).")
+        r.fuente(f"{base_a} y {ultimo} (media anual)", FUENTE_INE, CAUTELA)
+    else:
+        calor = ccaa_todas.copy()
+        orden = ccaa_todas[ccaa_todas.anyo == ultimo].sort_values("porcentaje", ascending=False).nombre.tolist()
+        g.mapa_calor(calor, "nombre", "anyo", "porcentaje", fmt=",.1f", orden_filas=orden, titulo="% jóvenes NEET (15-29)", escala=g.ESCALA)
+        r.conclusion(f"Las comunidades están ordenadas por su tasa NEET en {ultimo}; cada celda es la tasa de un año. "
+                     f"La distancia entre la más alta y la más baja era de {g.es(ccaa_todas[ccaa_todas.anyo == primero].porcentaje.agg(lambda x: x.max() - x.min()), 1)} puntos en {primero} "
+                     f"y de {g.es(ccaa_todas[ccaa_todas.anyo == ultimo].porcentaje.agg(lambda x: x.max() - x.min()), 1)} en {ultimo}.")
+        r.fuente(f"{primero}-{ultimo} (media anual)", FUENTE_INE, CAUTELA + " Cuanto más oscuro, mayor la tasa; no es una clasificación de comunidades buenas o malas.")

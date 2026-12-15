@@ -11,13 +11,7 @@ on:
       - "requirements.txt"
       - "resultados/dev_modelo/**"
       - ".github/workflows/apps_pruebas.yml"
-  pull_request:
-    paths:
-      - "dashboards/**"
-      - "comun/**"
-      - "tests/**"
-      - "requirements.txt"
-      - ".github/workflows/**"
+  pull_request:  # sin filtro de rutas: los checks exigidos por la ruleset deben informar en toda PR
   workflow_dispatch:
 
 permissions:

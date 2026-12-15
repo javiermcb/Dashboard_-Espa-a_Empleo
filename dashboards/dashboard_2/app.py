@@ -21,6 +21,7 @@ base.arrancar(
     menu={
         "Dashboard 2": [
             st.Page(str(AQUI / "paginas" / "inicio.py"), title="Inicio", icon=":material/home:", default=True),
+            st.Page(str(AQUI / "paginas" / "complementaria.py"), title="Información complementaria", icon=":material/library_books:"),
         ],
         "Datos": [
             base.comun("como_leer", "Cómo leer estos datos", ":material/menu_book:"),
