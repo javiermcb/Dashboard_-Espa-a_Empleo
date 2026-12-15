@@ -13,6 +13,8 @@ PERMITIDOS = {
     "#c3c2b7", "#e1e0d9",
     # semáforo de la tabla comparativa del Dashboard 2 (verde, rojo) y gris de la media: petición expresa, solo en esa tabla
     "#7cc48a", "#ec8f86", "#d9d9d9",
+    # líneas con varias series (g.PALETA_LINEAS): tonos distintos entre sí para distinguirlas, petición expresa; solo en gráficos de líneas
+    "#c4400b", "#00875f", "#b5367a", "#2b8fd6", "#7b4fc9", "#5a6270",
 }
 
 

@@ -269,31 +269,50 @@ def _separar(valores, minimo):
 
 
 def lineas_etiquetadas(df, x, y, serie, fmt=",.1f", x_fmt="%Y", orden_series=None, cero=False, alto=300, titulo_y=None, resaltar=None, paleta=None):
-    """Líneas con el valor al final de cada una (el punto final lleva el color de la serie; el texto, tinta normal) y cruceta
-    con todos los valores. Si dos finales están muy cerca, sus etiquetas se separan. `resaltar`: serie que va en dorado y
-    más gruesa (p. ej. el total o la referencia); el resto, en la paleta (o en `paleta`, una lista de colores, si se quiere evitar parecidos con el dorado)."""
+    """Líneas con cada serie rotulada al final (valor y nombre, en el color de la serie) y cruceta con todos los valores. Los
+    colores son bien distintos entre sí (g.PALETA_LINEAS, o `paleta`); si dos finales están muy cerca, sus etiquetas se separan.
+    `resaltar`: serie que va en dorado y más gruesa (p. ej. el total o la referencia). Con pocos periodos se marca cada dato."""
     if df.empty:
         st.info("Sin datos en esta carga.")
         return
     series = orden_series or sorted(df[serie].dropna().unique().tolist())
-    otros = iter(paleta or [c for c in g.PALETA if c != ORO])
-    rango = [ORO if s == resaltar else next(otros) for s in series]
-    color = alt.Color(f"{serie}:N", scale=alt.Scale(domain=series, range=rango), legend=alt.Legend(orient="top", title=None))
+    cols = paleta or g.PALETA_LINEAS
+    rango, k = [], 0
+    for s_ in series:
+        if s_ == resaltar:
+            rango.append(ORO)
+        else:
+            rango.append(cols[k % len(cols)])
+            k += 1
+    rango_txt = [g.ORO_OSCURO if c == ORO else c for c in rango]  # el dorado, más oscuro para leerse como texto
+    color = alt.Color(f"{serie}:N", scale=alt.Scale(domain=series, range=rango), legend=None)
     base = alt.Chart(df).encode(x=alt.X(f"{x}:T", title=None, axis=alt.Axis(format=x_fmt, tickCount={"interval": "year", "step": 1})))
     enc_y = alt.Y(f"{y}:Q", title=titulo_y, axis=alt.Axis(format=fmt), scale=alt.Scale(zero=cero))
-    grosor = alt.condition(alt.datum[serie] == (resaltar or ""), alt.value(3.2), alt.value(2))
-    linea = base.mark_line(strokeCap="round", strokeJoin="round").encode(y=enc_y, color=color, strokeWidth=grosor)
+    grosor = alt.condition(alt.datum[serie] == (resaltar or ""), alt.value(3.6), alt.value(2.4))
+    marca = alt.OverlayMarkDef(size=34, filled=True) if df[x].nunique() <= 12 else False
+    linea = base.mark_line(strokeCap="round", strokeJoin="round", point=marca).encode(y=enc_y, color=color, strokeWidth=grosor)
     fin = df.sort_values(x).groupby(serie, as_index=False).tail(1).reset_index(drop=True)
     fin["_ylab"] = _separar(fin[y].astype(float).tolist(), (df[y].max() - df[y].min()) * 0.06)
+    fin["_nom"] = fin[serie].astype(str).map(lambda t: t if len(t) <= 32 else t[:31] + "…")
+
+    def _largo(v):
+        try:
+            return len(format(float(v), fmt))
+        except (ValueError, TypeError):
+            return 6
+    dx_nom = 12 + 6.8 * max(_largo(v) for v in fin[y]) + 8
+    relleno = int(dx_nom + 6.4 * fin["_nom"].str.len().max() + 14)
     ult = alt.Chart(fin).encode(x=alt.X(f"{x}:T"))
-    punto = ult.mark_point(size=70, filled=True, stroke="#ffffff", strokeWidth=2).encode(y=alt.Y(f"{y}:Q"), color=color)
-    etiqueta = ult.mark_text(align="left", dx=10, fontSize=11, color=g.TEXTO).encode(y=alt.Y("_ylab:Q"), text=alt.Text(f"{y}:Q", format=fmt))
+    punto = ult.mark_point(size=80, filled=True, stroke="#ffffff", strokeWidth=2).encode(y=alt.Y(f"{y}:Q"), color=color)
+    etiqueta = ult.mark_text(align="left", dx=12, fontSize=11, color=g.TEXTO).encode(y=alt.Y("_ylab:Q"), text=alt.Text(f"{y}:Q", format=fmt))
+    nombre = ult.mark_text(align="left", dx=dx_nom, fontSize=11, fontWeight=600).encode(
+        y=alt.Y("_ylab:Q"), text="_nom:N", color=alt.Color(f"{serie}:N", scale=alt.Scale(domain=series, range=rango_txt), legend=None))
     sel = alt.selection_point(fields=[x], nearest=True, on="pointerover", empty=False, clear="pointerout")
     ancho = df.pivot_table(index=x, columns=serie, values=y, aggfunc="first").reset_index()
     tt = [alt.Tooltip(f"{x}:T", title="", format=x_fmt)] + [alt.Tooltip(f"{s}:Q", format=fmt) for s in series if s in ancho.columns]
     regla = alt.Chart(ancho).mark_rule(color="#c3c2b7").encode(x=alt.X(f"{x}:T"), opacity=alt.condition(sel, alt.value(1), alt.value(0)),
                                                                 tooltip=tt).add_params(sel)
-    g.mostrar((linea + punto + etiqueta + regla).properties(height=alto, padding={"right": 46}))
+    g.mostrar((linea + punto + etiqueta + nombre + regla).resolve_scale(color="independent").properties(height=alto, padding={"right": relleno}))
 
 
 def divergentes(df, cat, val, centro, fmt="+.1f", titulo=None, alto_fila=24):
