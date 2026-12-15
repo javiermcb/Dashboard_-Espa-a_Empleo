@@ -20,6 +20,7 @@ import streamlit as st
 RAIZ = Path(__file__).resolve().parent
 CACHE = Path(tempfile.gettempdir()) / "rrhh360_datos"
 TTL = 6 * 3600
+DESDE = 2019  # año desde el que las visualizaciones muestran datos (lo anterior no se carga en los gráficos; las descargas conservan la serie completa)
 _ERRORES = {}  # {tabla: motivo} de la última carga (compartido por todas las sesiones, como la conexión)
 
 TABLAS = [  # (nombre, ruta relativa)

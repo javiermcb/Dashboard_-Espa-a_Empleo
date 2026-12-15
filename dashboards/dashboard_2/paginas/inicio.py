@@ -20,11 +20,11 @@ FUENTE_INE = "INE, Encuesta de Población Activa (medias anuales)"
 FUENTE_EU = "Eurostat, a partir de la encuesta de población activa"
 CAUTELA = "Las tasas por comunidad vienen de una encuesta: en las comunidades pequeñas y en grupos de edad estrechos el error muestral puede ser grande."
 
-todo = datos.q("""SELECT e.anyo, e.territorio_id, t.nombre, e.indicador, e.edad, e.sexo, e.tasa
-                  FROM mart_tasas_epa e LEFT JOIN dim_territorio t USING (territorio_id)""")
+todo = datos.q(f"""SELECT e.anyo, e.territorio_id, t.nombre, e.indicador, e.edad, e.sexo, e.tasa
+                   FROM mart_tasas_epa e LEFT JOIN dim_territorio t USING (territorio_id) WHERE e.anyo >= {datos.DESDE}""")
 
 # Eurostat (tabla opcional): España frente a la UE-27. «zona» solo está en las cargas posteriores a esta función
-eu = datos.q("SELECT * FROM fact_eurostat") if datos.hay("fact_eurostat") else pd.DataFrame()
+eu = datos.q(f"SELECT * FROM fact_eurostat WHERE anyo >= {datos.DESDE}") if datos.hay("fact_eurostat") else pd.DataFrame()
 eu = eu if "zona" in eu.columns else pd.DataFrame()
 
 

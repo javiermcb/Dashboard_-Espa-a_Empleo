@@ -22,7 +22,7 @@ def millones(v, d=1):
 
 def por_categoria(serie, medida):
     """Formato largo (anyo, categoria, valor) de una medida de una serie FUNDAE."""
-    return datos.q("SELECT anyo, categoria, valor FROM fact_fundae WHERE serie = ? AND medida = ?", [serie, medida])
+    return datos.q(f"SELECT anyo, categoria, valor FROM fact_fundae WHERE serie = ? AND medida = ? AND anyo >= {datos.DESDE}", [serie, medida])
 
 
 def total_anual(serie, medida, categoria="Total"):
@@ -69,8 +69,8 @@ st.caption("FUNDAE publica el crédito «dispuesto» (el que las empresas han ut
 anyo = int(datos.q("SELECT MAX(anyo) AS m FROM fact_fundae WHERE serie = '30'").m.iloc[0])  # último año con formación por comunidad
 
 # --- dónde puede haber oportunidades: demandantes jóvenes, contratos y formación, por comunidad ----------------------
-op = (datos.q("""SELECT o.fecha, o.territorio_id, t.nombre, o.demandantes, o.demandantes_menores_25, o.contratos
-                 FROM mart_oportunidad_ccaa o LEFT JOIN dim_territorio t USING (territorio_id)""")
+op = (datos.q(f"""SELECT o.fecha, o.territorio_id, t.nombre, o.demandantes, o.demandantes_menores_25, o.contratos
+                  FROM mart_oportunidad_ccaa o LEFT JOIN dim_territorio t USING (territorio_id) WHERE o.fecha >= '{datos.DESDE}-01-01'""")
       if datos.hay("mart_oportunidad_ccaa") else pd.DataFrame())
 if not op.empty:
     st.subheader("Demandantes, contratos y formación por comunidad")
@@ -99,7 +99,7 @@ if not op.empty:
                "así que la columna de formación no mide lo que reciben los demandantes. Los valores que el SEPE oculta por secreto estadístico (menos de 5) no se suman.")
 
 # --- nivel de estudios de los parados registrados (SEPE, nacional) --------------------------------------------------
-nf = (datos.q("SELECT fecha, nivel, hombres, mujeres, total FROM fact_sepe_demandantes_nivel WHERE nivel NOT ILIKE 'total%'")
+nf = (datos.q(f"SELECT fecha, nivel, hombres, mujeres, total FROM fact_sepe_demandantes_nivel WHERE nivel NOT ILIKE 'total%' AND fecha >= '{datos.DESDE}-01-01'")
       if datos.hay("fact_sepe_demandantes_nivel") else pd.DataFrame())
 if not nf.empty:
     st.subheader("Nivel de estudios de las personas paradas")
@@ -127,7 +127,7 @@ if not nf.empty:
                    "con la estacionalidad del paro registrado.")
 
 # --- contratos frente a parados, por nivel de estudios (SEPE, nacional) ----------------------------------------
-cn = (datos.q("SELECT fecha, nivel, indefinidos, temporales, total FROM fact_sepe_contratos_nivel WHERE nivel NOT ILIKE 'total%'")
+cn = (datos.q(f"SELECT fecha, nivel, indefinidos, temporales, total FROM fact_sepe_contratos_nivel WHERE nivel NOT ILIKE 'total%' AND fecha >= '{datos.DESDE}-01-01'")
       if datos.hay("fact_sepe_contratos_nivel") else pd.DataFrame())
 if not nf.empty and not cn.empty:
     cn["fecha"] = pd.to_datetime(cn.fecha)
@@ -164,9 +164,9 @@ indices = {"Participantes": part, "Horas": horas, "Crédito dispuesto": credito,
 ev = pd.concat([(s / s[BASE] * 100).rename("indice").reset_index().assign(serie=n) for n, s in indices.items() if BASE in s.index], ignore_index=True)
 ev = fecha(ev[ev.anyo >= BASE])
 im.lineas_etiquetadas(ev, "fecha", "indice", "serie", fmt=",.0f", titulo_y=f"Índice ({BASE} = 100)", orden_series=[n for n in indices if n in set(ev.serie)])
-st.caption("La caída de 2020 coincide con la pandemia; los saltos de horas entre 2015 y 2016 y de 2023 a 2024 son de las propias series de "
+st.caption("La caída de 2020 coincide con la pandemia; el salto de horas de 2023 a 2024 es de la propia serie de "
            "FUNDAE (no se ha investigado su causa).")
-medida = st.radio("Serie completa desde 2004", list(indices), horizontal=True)
+medida = st.radio(f"Serie desde {datos.DESDE}", list(indices), horizontal=True)
 im.area_gradiente(fecha(indices[medida].rename("valor").reset_index()), "fecha", "valor", fmt=",.0f", titulo_y=medida)
 
 # --- empresas: pymes frente a grandes ---------------------------------------------------------------------------
