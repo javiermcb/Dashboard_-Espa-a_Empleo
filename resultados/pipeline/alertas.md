@@ -1,4 +1,4 @@
-# Alertas RRHH 360 · 2026-12-11 23:52 UTC
+# Alertas RRHH 360 · 2026-12-15 02:13 UTC
 
 ## Avisos
 
@@ -14,13 +14,7 @@
 - **Paro EPA: subida interanual** · Bizkaia: 51,2 mil parados, +25,2 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **Paro EPA: subida interanual** · A Coruña: 43,8 mil parados, +19,7 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **ss_afiliacion** · No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-09 21:44 UTC)
-
-## Datos nuevos
-
-- **fact_accidentes** · Nuevo periodo 2026-10-01 (antes: 2026-09-01)
-- **ine:13913** · Nuevo periodo 2026-10-01 (antes: 2026-09-01)
-- **ine:13915** · Nuevo periodo 2026-10-01 (antes: 2026-09-01)
-- **ine:39374** · Nuevo periodo 2026-01-01 (antes: 2025-01-01)
+- **ss_afiliacion** · Desactualizada más de 3 días: última carga buena el 2026-12-09
 
 ## Seguimiento
 

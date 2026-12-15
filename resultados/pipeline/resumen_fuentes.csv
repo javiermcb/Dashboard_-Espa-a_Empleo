@@ -1,7 +1,7 @@
 tabla;filas;desde;hasta;sin_territorio
 fact_sepe_paro_municipio;764507;2019-01-01;2026-11-01;0
 fact_sepe_contratos_municipio;764507;2019-01-01;2026-11-01;0
-fact_sepe_demandantes_municipio;675032;2019-01-01;2026-01-01;0
+fact_sepe_demandantes_municipio;764507;2019-01-01;2026-11-01;0
 fact_ss_afiliacion;1715844;2009-01-01;2026-11-01;0
 fact_cpd_actividad;441;2025-01-01;2026-09-01;0
 fact_convenios;36;2013;2026;0
@@ -18,4 +18,4 @@ fact_it_detalle;33085;2025;2026;0
 fact_fundae;21076;2004;2025;0
 fact_eurostat;389;2015;2025;0
 fact_sepe_demandantes_nivel;56;2026-04-01;2026-11-01;0
-fact_sepe_contratos_nivel;49;2026-04-01;2026-10-01;0
+fact_sepe_contratos_nivel;56;2026-04-01;2026-11-01;0
