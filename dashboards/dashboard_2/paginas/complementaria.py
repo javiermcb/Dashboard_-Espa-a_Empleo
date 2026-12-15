@@ -15,10 +15,12 @@ if not datos.hay("mart_tasas_epa"):
     st.info("Esta carga no incluye todavía las tasas de la EPA.")
     st.stop()
 
-EDADES = {"Menores de 25 años": "16-24 años", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}
-ETIQUETA_EDAD = {**EDADES, "De 25 a 54 años": "25-54 años", "De 55 y más años": "55 y más años", "Total": "Total (16 y más)"}
-edad = st.radio("Grupo de edad", list(EDADES), format_func=EDADES.get, horizontal=True)
-etiqueta = EDADES[edad]
+EDADES = {"Menores de 25 años": "Todos", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}  # opciones del selector (EPA)
+EDAD_TXT = {"Menores de 25 años": "16-24 años", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}  # en títulos y textos, el rango real
+AYUDA_EDAD = "«Todos» es el conjunto de los jóvenes de 16 a 24 años; 16-19 y 20-24 son sus dos tramos."
+ETIQUETA_EDAD = {**EDAD_TXT, "De 25 a 54 años": "25-54 años", "De 55 y más años": "55 y más años", "Total": "Total (16 y más)"}
+edad = st.radio("Grupo de edad", list(EDADES), format_func=EDADES.get, horizontal=True, help=AYUDA_EDAD)
+etiqueta = EDAD_TXT[edad]
 INDICADORES = ("Tasa de actividad", "Tasa de empleo", "Tasa de paro")
 
 todo = datos.q(f"""SELECT e.anyo, e.territorio_id, t.nombre, e.indicador, e.edad, e.sexo, e.tasa
