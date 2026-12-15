@@ -15,6 +15,8 @@ CSS = """<style>
 .rr-resumen{border-left:4px solid #00145A;background:#f5f6fb;border-radius:8px;padding:0.6rem 1rem;margin:0.2rem 0 1rem 0}
 .rr-resumen ul{margin:0.1rem 0 0 1.1rem;padding:0}
 .rr-resumen li{margin:0.15rem 0;line-height:1.4}
+.rr-concl{border-left:6px solid #d9ab42;background:#fbf6e9;border-radius:10px;padding:0.7rem 1.1rem;margin:0.6rem 0 0.4rem 0;font-size:1.05rem;line-height:1.45;color:#00145A}
+.rr-fuente{color:#4a5585;font-size:0.8rem;margin:0 0 1.4rem 0}
 .rr-pie{border-top:1px solid #eadfbd;margin-top:-0.4rem;padding-top:0.6rem;color:#4a5585;font-size:0.8rem;line-height:1.9}
 .rr-pie span{display:inline-block;border:1px solid #eadfbd;border-radius:999px;padding:0 0.55rem;margin:0 0.25rem 0.25rem 0;background:#fff;white-space:nowrap}
 .rr-pie b{color:#00145A;font-weight:600}
@@ -29,6 +31,17 @@ def respuesta(frase, puntos):
     """La respuesta a la pregunta en una frase (título que afirma) y los 2-4 datos que la sostienen."""
     lis = "".join(f"<li>{escape(p)}</li>" for p in puntos if p)
     st.markdown(f"<div class='rr-resp'><h3>{escape(frase)}</h3><ul>{lis}</ul></div>", unsafe_allow_html=True)
+
+
+def conclusion(texto):
+    """La conclusión de una visualización: una frase que el propio código calcula a partir de los datos mostrados."""
+    st.markdown(f"<div class='rr-concl'><b>Qué muestran los datos.</b> {escape(texto)}</div>", unsafe_allow_html=True)
+
+
+def fuente(periodo, fuente_, aviso=None):
+    """Pie de cada visualización: periodo que representan los datos (no la fecha de carga) y fuente; `aviso` opcional."""
+    extra = f" {escape(aviso)}" if aviso else ""
+    st.markdown(f"<div class='rr-fuente'><b>Periodo:</b> {escape(periodo)} · <b>Fuente:</b> {escape(fuente_)}.{extra}</div>", unsafe_allow_html=True)
 
 
 def nota(texto):

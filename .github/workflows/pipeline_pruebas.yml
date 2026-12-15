@@ -8,11 +8,7 @@ on:
       - "pipeline/**"
       - "comun/datos.py"
       - ".github/workflows/pipeline_pruebas.yml"
-  pull_request:
-    paths:
-      - "pipeline/**"
-      - "comun/datos.py"
-      - ".github/workflows/**"
+  pull_request:  # sin filtro de rutas: los checks exigidos por la ruleset deben informar en toda PR
   workflow_dispatch:
 
 permissions:
