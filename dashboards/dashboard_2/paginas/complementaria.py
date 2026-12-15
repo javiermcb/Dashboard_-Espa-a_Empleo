@@ -21,8 +21,8 @@ edad = st.radio("Grupo de edad", list(EDADES), format_func=EDADES.get, horizonta
 etiqueta = EDADES[edad]
 INDICADORES = ("Tasa de actividad", "Tasa de empleo", "Tasa de paro")
 
-todo = datos.q("""SELECT e.anyo, e.territorio_id, t.nombre, e.indicador, e.edad, e.sexo, e.tasa
-                  FROM mart_tasas_epa e LEFT JOIN dim_territorio t USING (territorio_id)""")
+todo = datos.q(f"""SELECT e.anyo, e.territorio_id, t.nombre, e.indicador, e.edad, e.sexo, e.tasa
+                   FROM mart_tasas_epa e LEFT JOIN dim_territorio t USING (territorio_id) WHERE e.anyo >= {datos.DESDE}""")
 d = todo[(todo.edad == edad) & (todo.sexo == "Ambos sexos")]
 if d.empty:
     st.info("Sin datos para este grupo de edad en esta carga.")
@@ -36,7 +36,7 @@ nac_total = todo[(todo.edad == "Total") & (todo.sexo == "Ambos sexos") & (todo.t
 primero = int(nac.index.min())
 
 # Eurostat (tabla opcional): España frente a la UE-27. «zona» solo está en las cargas posteriores a esta función
-eu = datos.q("SELECT * FROM fact_eurostat") if datos.hay("fact_eurostat") else pd.DataFrame()
+eu = datos.q(f"SELECT * FROM fact_eurostat WHERE anyo >= {datos.DESDE}") if datos.hay("fact_eurostat") else pd.DataFrame()
 eu = eu if "zona" in eu.columns else pd.DataFrame()
 
 
@@ -109,7 +109,7 @@ else:
     st.info("Esta carga no incluye todavía los datos de contrato y jornada.")
 
 # --- dónde trabajan los jóvenes hoy (EPA: solo cuatro grandes sectores) ---------------------------------------------
-oc = (datos.q("SELECT anyo, periodo, edad, sector, miles_ocupados FROM mart_ocupados_ccaa WHERE territorio_id = 'N00' AND sexo = 'Ambos sexos'")
+oc = (datos.q(f"SELECT anyo, periodo, edad, sector, miles_ocupados FROM mart_ocupados_ccaa WHERE territorio_id = 'N00' AND sexo = 'Ambos sexos' AND anyo >= {datos.DESDE}")
       if datos.hay("mart_ocupados_ccaa") else pd.DataFrame())
 if not oc.empty and (oc.sector == "Servicios").any():
     st.subheader("Dónde trabajan los jóvenes")
@@ -128,7 +128,7 @@ if not oc.empty and (oc.sector == "Servicios").any():
                "La EPA reparte los ocupados en cuatro grandes sectores; el detalle por rama (logística, hostelería…) no está en esta fuente.")
 
 # --- dónde crece más el empleo (afiliación a la Seguridad Social por sección CNAE, todas las edades) ----------------
-sec = (datos.q("SELECT anyo, seccion_cnae, afiliados, variacion, variacion_pct FROM mart_sectores_empleo WHERE seccion_cnae <> 'TODAS LAS SECCIONES'")
+sec = (datos.q(f"SELECT anyo, seccion_cnae, afiliados, variacion, variacion_pct FROM mart_sectores_empleo WHERE seccion_cnae <> 'TODAS LAS SECCIONES' AND anyo >= {datos.DESDE}")
        if datos.hay("mart_sectores_empleo") else pd.DataFrame())
 if not sec.empty and sec.variacion.notna().any():
     st.subheader("Dónde crece más el empleo")

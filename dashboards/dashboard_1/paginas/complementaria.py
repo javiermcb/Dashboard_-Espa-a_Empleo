@@ -13,8 +13,8 @@ if not datos.hay("mart_neet"):
     st.info("Esta carga no incluye todavía los datos de NEET.")
     st.stop()
 
-d = datos.q("""SELECT n.anyo, n.territorio_id, t.nombre, n.desglose, n.categoria, n.grupo_edad, n.porcentaje
-               FROM mart_neet n LEFT JOIN dim_territorio t USING (territorio_id)""")
+d = datos.q(f"""SELECT n.anyo, n.territorio_id, t.nombre, n.desglose, n.categoria, n.grupo_edad, n.porcentaje
+                FROM mart_neet n LEFT JOIN dim_territorio t USING (territorio_id) WHERE n.anyo >= {datos.DESDE}""")
 d15 = d[d.grupo_edad == "15-29"]
 if d15.empty:
     st.info("Sin datos de NEET en esta carga.")
@@ -30,7 +30,7 @@ act_u = ccaa_todas[ccaa_todas.anyo == ultimo].sort_values("porcentaje")
 previo = nac.get(ultimo - 1)
 
 # Eurostat (tabla opcional): población, tasa de empleo, NEET por nivel de formación y por urbanización
-eu = datos.q("SELECT serie, anyo, sexo, categoria, valor, estado FROM fact_eurostat") if datos.hay("fact_eurostat") else pd.DataFrame()
+eu = datos.q(f"SELECT serie, anyo, sexo, categoria, valor, estado FROM fact_eurostat WHERE anyo >= {datos.DESDE}") if datos.hay("fact_eurostat") else pd.DataFrame()
 
 
 def serie_eu(nombre, categoria="Total", sexo="Total"):

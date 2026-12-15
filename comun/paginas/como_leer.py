@@ -10,7 +10,8 @@ st.markdown(
     "No es la fecha de los datos.\n"
     "- El **periodo** de cada dato está en su gráfico y en «Estado de los datos». Los organismos publican con retraso: el SEPE por "
     "nivel formativo lleva unos cuatro meses, y FUNDAE llega hasta el último año que ha publicado.\n"
-    "- Los últimos años de FUNDAE pueden revisarse cuando cierre sus datos.")
+    "- Los últimos años de FUNDAE pueden revisarse cuando cierre sus datos.\n"
+    "- Los gráficos muestran los datos **de 2019 en adelante**. Las series completas, con los años anteriores, siguen en la página de descargas.")
 
 st.subheader("Paro: EPA frente a paro registrado")
 st.markdown(

@@ -21,7 +21,7 @@ BASE = 2019  # último año antes de la pandemia, para comparar
 
 def por_categoria(serie, medida):
     """Formato largo (anyo, categoria, valor) de una medida de una serie FUNDAE."""
-    return datos.q("SELECT anyo, categoria, valor FROM fact_fundae WHERE serie = ? AND medida = ?", [serie, medida])
+    return datos.q(f"SELECT anyo, categoria, valor FROM fact_fundae WHERE serie = ? AND medida = ? AND anyo >= {datos.DESDE}", [serie, medida])
 
 
 def reparto(serie, medida, categorias, total="Total"):
@@ -35,7 +35,7 @@ def reparto(serie, medida, categorias, total="Total"):
 
 def anyos_de(*series):
     cons = ", ".join(f"'{s}'" for s in series)
-    return sorted(datos.q(f"SELECT DISTINCT anyo FROM fact_fundae WHERE serie IN ({cons}) AND medida = 'Participantes'").anyo.tolist(), reverse=True)
+    return sorted(datos.q(f"SELECT DISTINCT anyo FROM fact_fundae WHERE serie IN ({cons}) AND medida = 'Participantes' AND anyo >= {datos.DESDE}").anyo.tolist(), reverse=True)
 
 
 def lista_es(items):
@@ -137,7 +137,7 @@ else:
 st.header("¿Cómo se imparte la formación y qué perfiles participan?")
 VISTAS2 = {
     "Modalidad": dict(serie="10", cats=["Presencial", "Teleformación", "Mixta", "A distancia"], resaltar=None,
-                      nota="Modalidad de impartición. «A distancia» es la modalidad antigua; se mantiene para que la serie sume el total."),
+                      nota="Modalidad de impartición."),
     "Por edad": dict(serie="01", cats=["De 16 a 25", "De 26 a 35", "De 36 a 45", "De 46 a 55", "Mayores de 55"], resaltar="De 16 a 25",
                      nota="Edad del participante. Es el único grupo joven que publica FUNDAE (de 16 a 25): no hay un corte 16-29."),
     "Nivel educativo": dict(serie="04", cats=["Estudios primarios", "Estudios secundarios", "Estudios terciarios", "Otras titulaciones"], resaltar=None,
