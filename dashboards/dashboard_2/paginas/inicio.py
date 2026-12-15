@@ -13,8 +13,10 @@ if not datos.hay("mart_tasas_epa"):
     st.info("Esta carga no incluye todavía las tasas de la EPA.")
     st.stop()
 
-EDADES = {"Menores de 25 años": "16-24 años", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}
-ETIQUETA_EDAD = {**EDADES, "De 25 a 54 años": "25-54 años", "De 55 y más años": "55 y más años", "Total": "Total (16 y más)"}
+EDADES = {"Menores de 25 años": "Todos", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}  # opciones del selector (EPA)
+EDAD_TXT = {"Menores de 25 años": "16-24 años", "De 16 a 19 años": "16-19 años", "De 20 a 24 años": "20-24 años"}  # en títulos y textos, el rango real
+AYUDA_EDAD = "«Todos» es el conjunto de los jóvenes de 16 a 24 años; 16-19 y 20-24 son sus dos tramos."
+ETIQUETA_EDAD = {**EDAD_TXT, "De 25 a 54 años": "25-54 años", "De 55 y más años": "55 y más años", "Total": "Total (16 y más)"}
 INDICADORES = ("Tasa de actividad", "Tasa de empleo", "Tasa de paro")
 FUENTE_INE = "INE, Encuesta de Población Activa (medias anuales)"
 FUENTE_EU = "Eurostat, a partir de la encuesta de población activa"
@@ -55,11 +57,10 @@ sufijo = {"Tasa de actividad": "actividad", "Tasa de empleo": "empleo", "Tasa de
 
 if dim == "España frente a la UE-27":
     serie_ue = {"Tasa de paro": "paro_ue", "Tasa de empleo": "empleo_ue"}.get(medida)
-    if serie_ue is None or eu.empty or not (eu.serie == serie_ue).any():
+    if serie_ue is None or eu.empty or not ((eu.serie == serie_ue) & (eu.categoria == "15-29")).any():
         st.info(f"Eurostat no aporta en esta carga la tasa de {sufijo} para comparar con la UE-27. Prueba con Paro o Empleo, o con otra dimensión.")
     else:
-        edades_ue = sorted(eu[(eu.serie == serie_ue) & eu.categoria.isin(["15-24", "15-29"])].categoria.unique())
-        ed_ue = st.radio("Grupo de edad (Eurostat)", edades_ue, horizontal=True, key="ed_ue") if len(edades_ue) > 1 else edades_ue[0]
+        ed_ue = "15-29"  # solo se ofrece el grupo 15-29
         d_ue = eu[(eu.serie == serie_ue) & (eu.categoria == ed_ue)].dropna(subset=["valor"]).assign(fecha=lambda x: x.anyo.astype(str) + "-01-01")
         orden = [z for z in ("España", "UE-27") if z in set(d_ue.zona)]
         im.lineas_etiquetadas(d_ue.drop(columns="serie").rename(columns={"valor": "tasa", "zona": "serie"})[["fecha", "tasa", "serie"]], "fecha", "tasa", "serie", fmt=",.1f",
@@ -111,19 +112,19 @@ elif dim == "Edad":
                          f"{pp(uu[mx] - uu[mn])} puntos de distancia, frente a {pp(d0.iloc[0])} en {prim}.")
         r.fuente(f"{prim}-{ult} (media anual)", FUENTE_INE, "Los grupos de edad son los de la EPA: 16-19, 20-24, 25-54 y 55 o más; el rango va en cada línea.")
 else:
-    edad_s = st.radio("Grupo de edad (EPA)", list(EDADES), format_func=EDADES.get, horizontal=True, key="edad_sexo")
+    edad_s = st.radio("Grupo de edad (EPA)", list(EDADES), format_func=EDADES.get, horizontal=True, key="edad_sexo", help=AYUDA_EDAD)
     bg = todo[(todo.territorio_id == "N00") & (todo.edad == edad_s) & (todo.indicador == medida) & todo.sexo.isin(["Hombres", "Mujeres"])].dropna(subset=["tasa"])
     if bg.empty:
         st.info("Sin datos por sexo en esta carga.")
     else:
-        lineas_ine(bg, "sexo", ["Hombres", "Mujeres"], f"Tasa de {sufijo}, {EDADES[edad_s]} (%)", alto=300, cero=medida != "Tasa de paro")
+        lineas_ine(bg, "sexo", ["Hombres", "Mujeres"], f"Tasa de {sufijo}, {EDAD_TXT[edad_s]} (%)", alto=300, cero=medida != "Tasa de paro")
         pv = bg.pivot_table(index="anyo", columns="sexo", values="tasa").dropna()
         if {"Hombres", "Mujeres"} <= set(pv.columns) and not pv.empty:
             ult, prim = int(pv.index.max()), int(pv.index.min())
             dif, dif0 = pv.loc[ult, "Mujeres"] - pv.loc[ult, "Hombres"], pv.loc[prim, "Mujeres"] - pv.loc[prim, "Hombres"]
-            r.conclusion(f"En {ult}, la tasa de {sufijo} de los jóvenes de {EDADES[edad_s]} es del {g.pct(pv.loc[ult, 'Hombres'])} en los hombres y del {g.pct(pv.loc[ult, 'Mujeres'])} "
+            r.conclusion(f"En {ult}, la tasa de {sufijo} de los jóvenes de {EDAD_TXT[edad_s]} es del {g.pct(pv.loc[ult, 'Hombres'])} en los hombres y del {g.pct(pv.loc[ult, 'Mujeres'])} "
                          f"en las mujeres ({pp(dif)} puntos {'más' if dif > 0 else 'menos'} en ellas); en {prim} la diferencia era de {pp(dif0)} puntos.")
-        r.fuente(f"{int(bg.anyo.min())}-{int(bg.anyo.max())} (media anual)", FUENTE_INE, f"Grupo de edad {EDADES[edad_s]}.")
+        r.fuente(f"{int(bg.anyo.min())}-{int(bg.anyo.max())} (media anual)", FUENTE_INE, f"Grupo de edad {EDAD_TXT[edad_s]}.")
 
 # =====================================================================================================================
 # 2 · ¿En qué territorios encuentran los jóvenes mayores barreras laborales?
@@ -133,8 +134,8 @@ c1, c2 = st.columns(2)
 with c1:
     vista = st.radio("Vista", ["Actividad frente a paro", "Ranking"], horizontal=True, key="vista_terr")
 with c2:
-    edad_t = st.radio("Grupo de edad (EPA)", list(EDADES), format_func=EDADES.get, horizontal=True, key="edad_terr")
-etq = EDADES[edad_t]
+    edad_t = st.radio("Grupo de edad (EPA)", list(EDADES), format_func=EDADES.get, horizontal=True, key="edad_terr", help=AYUDA_EDAD)
+etq = EDAD_TXT[edad_t]
 dt = todo[(todo.edad == edad_t) & (todo.sexo == "Ambos sexos")]
 ccaa = dt[dt.territorio_id != "N00"].copy()
 ccaa["nombre"] = ccaa.nombre.map(g.corto)
