@@ -19,6 +19,8 @@ MARINO_SUAVE, ORO_OSCURO, MARINO_CLARO = "#6b79b0", "#9a7312", "#aab3d8"  # deri
 FONDO_ORO, BORDE_ORO = "#fbf6e9", "#eadfbd"  # fondos y bordes muy suaves de tarjetas y recuadros (dorado al 15-25 %)
 C1, C2, C3 = MARINO, ORO, MARINO_SUAVE
 PALETA = [MARINO, ORO, MARINO_SUAVE, ORO_OSCURO, MARINO_CLARO, ORO_PALIDO]
+# líneas con varias series: tonos bien distintos entre sí (marino, bermellón, verde, magenta, azul, violeta, gris); el dorado queda para la serie resaltada
+PALETA_LINEAS = [MARINO, "#c4400b", "#00875f", "#b5367a", "#2b8fd6", "#7b4fc9", "#5a6270"]
 ESCALA = ("#e6e9f4", MARINO)  # magnitud (mapas y mapas de calor): del blanco azulado al azul marino
 RAMPA = ["#dfe3f1", MARINO_CLARO, MARINO_SUAVE, "#2f3f85", MARINO]  # categorías ordenadas (edad, estudios): 5 pasos del marino
 # semáforo de la tabla comparativa del Dashboard 2 (petición expresa: verde y rojo, fuera de la paleta de marca) y gris de la media

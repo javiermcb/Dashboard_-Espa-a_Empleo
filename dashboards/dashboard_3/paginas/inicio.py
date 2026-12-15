@@ -154,8 +154,7 @@ else:
     # solo se dibujan las categorías con peso (las que valen 0 en toda la serie no aportan)
     cats = [c for c in cats if d2[d2.categoria == c].pct.max() > 0.05]
     im.lineas_etiquetadas(d2[d2.categoria.isin(cats)][["fecha", "pct", "serie"]], "fecha", "pct", "serie", fmt=",.1f", titulo_y="% de las participaciones",
-                          orden_series=cats, resaltar=cfg["resaltar"], alto=340, cero=True,
-                          paleta=[g.MARINO, "#2f3f85", g.MARINO_SUAVE, g.MARINO_CLARO] if cfg["resaltar"] else None)
+                          orden_series=cats, resaltar=cfg["resaltar"], alto=340, cero=True)
     u = int(d2.anyo.max())
     p_u = d2[d2.anyo == u].set_index("categoria").pct
     p_b = d2[d2.anyo == BASE].set_index("categoria").pct
