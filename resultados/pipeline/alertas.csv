@@ -1,7 +1,7 @@
 tipo;indicador;territorio;periodo;valor;referencia;mensaje;nivel
 carga;ss_afiliacion;;;;;No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-09 21:44 UTC);aviso
 carga;ss_afiliacion;;;;;Desactualizada más de 3 días: última carga buena el 2026-12-09;aviso
-indicador;Convenios vs IPC;N00;convenios 2026 hasta mes 11 · IPC 2026-11-01;3.08;4.1;Subida pactada 3,08 % frente a IPC interanual 4,10 % (-1,02 puntos);aviso
+indicador;Convenios vs IPC;N00;convenios 2026 hasta mes 11 · IPC 2026-11-01;3.08;4.0;Subida pactada 3,08 % frente a IPC interanual 4,00 % (-0,92 puntos);aviso
 indicador;Coste laboral por trabajador (interanual) vs IPC;N00;2026-04-01;4.04;3.2;Coste laboral total por trabajador 3.388 €/mes, +4,0 % interanual (IPC 3,2 %);info
 indicador;Paro EPA: subida interanual;P21 Huelva;2026-07-01;34.35;29.4;"Huelva: 39,5 mil parados, +34,4 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
 indicador;Paro EPA: subida interanual;P31 Navarra;2026-07-01;31.58;24.7;"Navarra: 32,5 mil parados, +31,6 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso

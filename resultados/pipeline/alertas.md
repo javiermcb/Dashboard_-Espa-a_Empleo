@@ -1,8 +1,8 @@
-# Alertas RRHH 360 · 2026-12-15 02:13 UTC
+# Alertas RRHH 360 · 2026-12-16 02:42 UTC
 
 ## Avisos
 
-- **Convenios vs IPC** · Subida pactada 3,08 % frente a IPC interanual 4,10 % (-1,02 puntos)
+- **Convenios vs IPC** · Subida pactada 3,08 % frente a IPC interanual 4,00 % (-0,92 puntos)
 - **Horas no trabajadas / pactadas** · Castilla-La Mancha: 15,6 % de las horas pactadas no se trabajan (+1,56 puntos interanual)
 - **Horas no trabajadas / pactadas** · Comunitat Valenciana: 15,1 % de las horas pactadas no se trabajan (+1,28 puntos interanual)
 - **Horas no trabajadas / pactadas** · Galicia: 16,5 % de las horas pactadas no se trabajan (+1,09 puntos interanual)
