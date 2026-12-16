@@ -52,7 +52,7 @@ tabla_id;tema;datos;series;fecha_min;fecha_max;periodicidad;niveles_territorio;p
 79285;EPA: ocupados por nacionalidad, sexo y sector;360;120;2026-01-01;2026-07-01;Trimestral;N;0.3;false
 79304;EPA: ocupados subempleados por situación profesional, sexo y sector;180;60;2026-01-01;2026-07-01;Trimestral;N;19.4;false
 79659;ETCL: tiempo de trabajo por trabajador y mes por CCAA, tipo de jornada y sector (tabla nueva: se comprueba si trae horas no trabajadas por IT);79920;1080;2008-01-01;2026-04-01;Trimestral;N,C;0.0;false
-80109;Contabilidad Regional: PIB a precios corrientes por CCAA y provincia;4799;192;2000-01-01;2025-01-01;Anual;N,C,P;0.0;false
+80109;Contabilidad Regional: PIB a precios corrientes por CCAA y provincia;4928;192;2000-01-01;2025-01-01;Anual;N,C,P;0.0;false
 81998;Contabilidad Regional: remuneración de los asalariados por CCAA;546;21;2000-01-01;2025-01-01;Anual;N,C;0.0;false
-82000;Contabilidad Regional: empleo total (personas) por CCAA y provincia;1621;64;2000-01-01;2025-01-01;Anual;C,P,N;0.0;false
-82001;Contabilidad Regional: empleo asalariado (personas) por CCAA y provincia;1621;64;2000-01-01;2025-01-01;Anual;N,C,P;0.0;false
+82000;Contabilidad Regional: empleo total (personas) por CCAA y provincia;1664;64;2000-01-01;2025-01-01;Anual;C,P,N;0.0;false
+82001;Contabilidad Regional: empleo asalariado (personas) por CCAA y provincia;1664;64;2000-01-01;2025-01-01;Anual;N,C,P;0.0;false
