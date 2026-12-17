@@ -12,7 +12,7 @@ fact_ett_actividad;184;2026-09-01;2026-09-01;0
 fact_ett_resumen;72;2026-09-01;2026-09-01;50
 fact_convenios_detalle;1444;2023;2026;0
 fact_accidentes_detalle;2774;2026-10-01;2026-10-01;1473
-fact_regulacion_empleo;19048;2025-12-01;2026-09-01;11488
+fact_regulacion_empleo;19036;2026-01-01;2026-10-01;11476
 fact_incapacidad_temporal;144;2025;2026;0
 fact_it_detalle;36519;2025;2026;0
 fact_fundae;21076;2004;2025;0
