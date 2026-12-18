@@ -1,0 +1,21 @@
+tipo;indicador;territorio;periodo;valor;referencia;mensaje;nivel
+carga;ss_afiliacion;;;;;No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC);aviso
+indicador;Convenios vs IPC;N00;convenios 2026 hasta mes 11 · IPC 2026-11-01;3.08;4.0;Subida pactada 3,08 % frente a IPC interanual 4,00 % (-0,92 puntos);aviso
+indicador;Coste laboral por trabajador (interanual) vs IPC;N00;2026-07-01;3.46;3.6;Coste laboral total por trabajador 3.219 €/mes, +3,5 % interanual (IPC 3,6 %);info
+indicador;Paro EPA: subida interanual;P21 Huelva;2026-07-01;34.35;29.4;"Huelva: 39,5 mil parados, +34,4 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
+indicador;Paro EPA: subida interanual;P31 Navarra;2026-07-01;31.58;24.7;"Navarra: 32,5 mil parados, +31,6 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
+indicador;Paro EPA: subida interanual;P17 Girona;2026-07-01;25.56;26.6;"Girona: 33,4 mil parados, +25,6 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
+indicador;Paro EPA: subida interanual;P48 Bizkaia;2026-07-01;25.18;40.9;"Bizkaia: 51,2 mil parados, +25,2 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
+indicador;Paro EPA: subida interanual;P15 A Coruña;2026-07-01;19.67;36.6;"A Coruña: 43,8 mil parados, +19,7 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
+indicador;Horas no trabajadas / pactadas;C17 La Rioja;2026-07-01;22.5;2.18;La Rioja: 22,5 % de las horas pactadas no se trabajan (+2,18 puntos interanual);aviso
+indicador;Horas no trabajadas / pactadas;C02 Aragón;2026-07-01;21.83;1.05;Aragón: 21,8 % de las horas pactadas no se trabajan (+1,05 puntos interanual);aviso
+indicador;Horas no trabajadas / pactadas;C10 Comunitat Valenciana;2026-07-01;21.34;0.8;Comunitat Valenciana: 21,3 % de las horas pactadas no se trabajan (+0,80 puntos interanual);aviso
+indicador;Horas no trabajadas / pactadas;C08 Castilla-La Mancha;2026-07-01;21.35;0.69;Castilla-La Mancha: 21,4 % de las horas pactadas no se trabajan (+0,69 puntos interanual);aviso
+indicador;Horas no trabajadas / pactadas;C11 Extremadura;2026-07-01;22.38;0.65;Extremadura: 22,4 % de las horas pactadas no se trabajan (+0,65 puntos interanual);aviso
+indicador;Índice de incidencia de accidentes;P22 Huesca;2026-10-01;314.03;;Huesca: índice de incidencia 314,0 (acumulado enero-2026-10);info
+indicador;Índice de incidencia de accidentes;P19 Guadalajara;2026-10-01;303.68;;Guadalajara: índice de incidencia 303,7 (acumulado enero-2026-10);info
+indicador;Índice de incidencia de accidentes;P44 Teruel;2026-10-01;299.53;;Teruel: índice de incidencia 299,5 (acumulado enero-2026-10);info
+indicador;Índice de incidencia de accidentes;P09 Burgos;2026-10-01;288.12;;Burgos: índice de incidencia 288,1 (acumulado enero-2026-10);info
+indicador;Índice de incidencia de accidentes;P42 Soria;2026-10-01;286.15;;Soria: índice de incidencia 286,2 (acumulado enero-2026-10);info
+indicador;CPD acumulados del año;N00;2026 enero-mes 9;3507925.0;3269770.0;3.507.925 contratos de puesta a disposición, +7,3 % frente al mismo periodo de 2025;info
+indicador;Vacantes;N00;2026-07-01;154420.0;152677.0;154.420 vacantes, +1,1 % interanual;info
