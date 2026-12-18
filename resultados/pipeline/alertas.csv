@@ -1,14 +1,5 @@
 tipo;indicador;territorio;periodo;valor;referencia;mensaje;nivel
-novedad;ine:6032;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6042;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6043;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6048;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6056;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6061;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6062;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6063;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:6064;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
-novedad;ine:79659;;2026-07-01;;;Nuevo periodo 2026-07-01 (antes: 2026-04-01);novedad
+carga;ss_afiliacion;;;;;No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC);aviso
 indicador;Convenios vs IPC;N00;convenios 2026 hasta mes 11 · IPC 2026-11-01;3.08;4.0;Subida pactada 3,08 % frente a IPC interanual 4,00 % (-0,92 puntos);aviso
 indicador;Coste laboral por trabajador (interanual) vs IPC;N00;2026-07-01;3.46;3.6;Coste laboral total por trabajador 3.219 €/mes, +3,5 % interanual (IPC 3,6 %);info
 indicador;Paro EPA: subida interanual;P21 Huelva;2026-07-01;34.35;29.4;"Huelva: 39,5 mil parados, +34,4 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
