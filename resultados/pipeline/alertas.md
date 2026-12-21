@@ -1,4 +1,4 @@
-# Alertas RRHH 360 · 2026-12-18 13:08 UTC
+# Alertas RRHH 360 · 2026-12-21 16:02 UTC
 
 ## Avisos
 
@@ -13,7 +13,15 @@
 - **Paro EPA: subida interanual** · Girona: 33,4 mil parados, +25,6 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **Paro EPA: subida interanual** · Bizkaia: 51,2 mil parados, +25,2 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
 - **Paro EPA: subida interanual** · A Coruña: 43,8 mil parados, +19,7 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)
+- **sepe_contratos_municipio** · No actualizada en esta carga: URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC)
+- **sepe_contratos_nivel** · No actualizada en esta carga: ValueError: SEPE sepe_contratos_nivel: ningún mes descargado · se usa la última carga buena (2026-12-18 13:08 UTC)
+- **sepe_demandantes_municipio** · No actualizada en esta carga: TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC)
+- **sepe_demandantes_nivel** · No actualizada en esta carga: TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC)
+- **sepe_paro_municipio** · No actualizada en esta carga: URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC)
 - **ss_afiliacion** · No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC)
+- **ss_afiliacion** · Desactualizada más de 3 días: última carga buena el 2026-12-17
+- **ss_incapacidad_temporal** · No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC)
+- **ss_it_detalle** · No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC)
 
 ## Seguimiento
 
