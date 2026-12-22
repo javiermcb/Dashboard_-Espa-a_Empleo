@@ -1,13 +1,11 @@
 tipo;indicador;territorio;periodo;valor;referencia;mensaje;nivel
-carga;sepe_paro_municipio;;;;;No actualizada en esta carga: URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
-carga;sepe_contratos_municipio;;;;;No actualizada en esta carga: URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
-carga;sepe_demandantes_municipio;;;;;No actualizada en esta carga: TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
-carga;sepe_demandantes_nivel;;;;;No actualizada en esta carga: TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
-carga;sepe_contratos_nivel;;;;;No actualizada en esta carga: ValueError: SEPE sepe_contratos_nivel: ningún mes descargado · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
+novedad;fact_cpd_actividad;;2026-10-01;;;Nuevo periodo 2026-10-01 (antes: 2026-09-01);novedad
 carga;ss_afiliacion;;;;;No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC);aviso
 carga;ss_afiliacion;;;;;Desactualizada más de 3 días: última carga buena el 2026-12-17;aviso
 carga;ss_incapacidad_temporal;;;;;No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
+carga;ss_incapacidad_temporal;;;;;Desactualizada más de 3 días: última carga buena el 2026-12-18;aviso
 carga;ss_it_detalle;;;;;No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);aviso
+carga;ss_it_detalle;;;;;Desactualizada más de 3 días: última carga buena el 2026-12-18;aviso
 indicador;Convenios vs IPC;N00;convenios 2026 hasta mes 11 · IPC 2026-11-01;3.08;4.0;Subida pactada 3,08 % frente a IPC interanual 4,00 % (-0,92 puntos);aviso
 indicador;Coste laboral por trabajador (interanual) vs IPC;N00;2026-07-01;3.46;3.6;Coste laboral total por trabajador 3.219 €/mes, +3,5 % interanual (IPC 3,6 %);info
 indicador;Paro EPA: subida interanual;P21 Huelva;2026-07-01;34.35;29.4;"Huelva: 39,5 mil parados, +34,4 % interanual (EPA: en una provincia la muestra es pequeña; confirmar con el paro registrado)";aviso
@@ -25,5 +23,5 @@ indicador;Índice de incidencia de accidentes;P19 Guadalajara;2026-10-01;303.68;
 indicador;Índice de incidencia de accidentes;P44 Teruel;2026-10-01;299.53;;Teruel: índice de incidencia 299,5 (acumulado enero-2026-10);info
 indicador;Índice de incidencia de accidentes;P09 Burgos;2026-10-01;288.12;;Burgos: índice de incidencia 288,1 (acumulado enero-2026-10);info
 indicador;Índice de incidencia de accidentes;P42 Soria;2026-10-01;286.15;;Soria: índice de incidencia 286,2 (acumulado enero-2026-10);info
-indicador;CPD acumulados del año;N00;2026 enero-mes 9;3507925.0;3269770.0;3.507.925 contratos de puesta a disposición, +7,3 % frente al mismo periodo de 2025;info
+indicador;CPD acumulados del año;N00;2026 enero-mes 10;3967061.0;3700132.0;3.967.061 contratos de puesta a disposición, +7,2 % frente al mismo periodo de 2025;info
 indicador;Vacantes;N00;2026-07-01;154420.0;152677.0;154.420 vacantes, +1,1 % interanual;info

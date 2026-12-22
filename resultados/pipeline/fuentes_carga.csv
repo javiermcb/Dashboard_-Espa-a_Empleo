@@ -1,21 +1,21 @@
 tabla;estado;filas;desde;hasta;detalle;tiempo
-sepe_paro_municipio;ANTERIOR;;;;URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC);230s
-sepe_contratos_municipio;ANTERIOR;;;;URLError: <urlopen error timed out> · se usa la última carga buena (2026-12-18 13:08 UTC);210s
-sepe_demandantes_municipio;ANTERIOR;;;;TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC);0s
-sepe_demandantes_nivel;ANTERIOR;;;;TimeoutError: sede.sepe.gob.es no responde en esta ejecución: no se reintenta · se usa la última carga buena (2026-12-18 13:08 UTC);0s
-sepe_contratos_nivel;ANTERIOR;;;;ValueError: SEPE sepe_contratos_nivel: ningún mes descargado · se usa la última carga buena (2026-12-18 13:08 UTC);0s
+sepe_paro_municipio;OK;764507;2019-01-01;2026-11-01;"años [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]; columnas: total_paro_registrado, paro_hombre_edad_25, paro_hombre_edad_25_45, paro_hombre_edad_45, paro_mujer_edad_25, paro_mujer_edad_25_45, paro_mujer_edad_45, paro_agricultura, paro_industria, paro_construccion, paro_servicios, paro_sin_empleo_anterior";27s
+sepe_contratos_municipio;OK;764507;2019-01-01;2026-11-01;"años [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]; columnas: total_contratos, contratos_iniciales_indefinidos_hombres, contratos_iniciales_temporales_hombres, contratos_convertidos_en_indefinidos_hombres, contratos_iniciales_indefinidos_mujeres, contratos_iniciales_temporales_mujeres, contratos_convertidos_en_indefinidos_mujeres, contratos_agricultura, contratos_industria, contratos_construccion, contratos_servicios";34s
+sepe_demandantes_municipio;OK;764507;2019-01-01;2026-11-01;"años [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]; columnas: total_dtes_empleo, dtes_empleo_hombre_edad_25, dtes_empleo_hombre_edad_25_45, dtes_empleo_hombre_edad_45, dtes_empleo_mujer_edad_25, dtes_empleo_mujer_edad_25_45, dtes_empleo_mujer_edad_45, dtes_empleoagricultura, dtes_empleo_industria, dtes_empleo_construccion, dtes_empleo_servicios, dtes_empleo_sin_empleo_anterior";27s
+sepe_demandantes_nivel;OK;56;2026-04;2026-11;8 meses (8 descargados ahora);40s
+sepe_contratos_nivel;OK;56;2026-04;2026-11;8 meses (8 descargados ahora) · sin fichero: 2026-12 (HTTP 404);39s
 ss_afiliacion;ANTERIOR;;;;HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC);2s
 ss_incapacidad_temporal;ANTERIOR;;;;ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);2s
-ss_it_detalle;ANTERIOR;;;;ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);2s
-mites_cpd_actividad;OK;441;2025-01-01;2026-09-01;https://www.mites.gob.es/estadisticas/Ett/ett26SepAv/ETT_09_2026.xlsx · 20 secciones (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P y V, Q, R, S, T y U) · máxima diferencia entre el total y la suma de secciones: 0.00% (no clasificados);3s
-mites_convenios;OK;36;2013;2026;https://www.mites.gob.es/estadisticas/cct/cct26novav/CCT_11_2026.xls;3s
-mites_accidentes;OK;63;2026-01;2026-10;https://www.mites.gob.es/estadisticas/eat/eat26_10/ATR_10_2026.xlsx;39s
-mites_ett_mensual;OK;775;2016-01-01;2026-09-01;https://www.mites.gob.es/estadisticas/Ett/ett26SepAv/ETT_09_2026.xlsx;0s
-mites_ett_territorio;OK;126;2026-09-01;2026-09-01;https://www.mites.gob.es/estadisticas/Ett/ett26SepAv/ETT_09_2026.xlsx;0s
-mites_ett_actividad;OK;184;2026-09-01;2026-09-01;https://www.mites.gob.es/estadisticas/Ett/ett26SepAv/ETT_09_2026.xlsx;0s
-mites_ett_resumen;OK;72;2026-09-01;2026-09-01;https://www.mites.gob.es/estadisticas/Ett/ett26SepAv/ETT_09_2026.xlsx;0s
+ss_it_detalle;ANTERIOR;;;;ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);1s
+mites_cpd_actividad;OK;462;2025-01-01;2026-10-01;https://www.mites.gob.es/estadisticas/Ett/ett26OctAv/ETT_10_2026.xlsx · 20 secciones (A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P y V, Q, R, S, T y U) · máxima diferencia entre el total y la suma de secciones: 0.00% (no clasificados);2s
+mites_convenios;OK;36;2013;2026;https://www.mites.gob.es/estadisticas/cct/cct26novav/CCT_11_2026.xls;2s
+mites_accidentes;OK;63;2026-01;2026-10;https://www.mites.gob.es/estadisticas/eat/eat26_10/ATR_10_2026.xlsx;3s
+mites_ett_mensual;OK;800;2016-01-01;2026-10-01;https://www.mites.gob.es/estadisticas/Ett/ett26OctAv/ETT_10_2026.xlsx;0s
+mites_ett_territorio;OK;126;2026-10-01;2026-10-01;https://www.mites.gob.es/estadisticas/Ett/ett26OctAv/ETT_10_2026.xlsx;0s
+mites_ett_actividad;OK;184;2026-10-01;2026-10-01;https://www.mites.gob.es/estadisticas/Ett/ett26OctAv/ETT_10_2026.xlsx;0s
+mites_ett_resumen;OK;72;2026-09-01;2026-10-01;https://www.mites.gob.es/estadisticas/Ett/ett26OctAv/ETT_10_2026.xlsx;0s
 mites_convenios_detalle;OK;1444;2023;2026;https://www.mites.gob.es/estadisticas/cct/cct26novav/CCT_11_2026.xls;0s
 mites_accidentes_detalle;OK;2774;2026-01-01;2026-10-01;https://www.mites.gob.es/estadisticas/eat/eat26_10/ATR_10_2026.xlsx;0s
-mites_regulacion_empleo;OK;19036;2026-01-01;2026-10-01;10 meses;4s
-fundae_formacion;OK;21076;2004;2025;3 series actualizadas hoy, 16 de cargas anteriores · notas de fecha de los Excel: ninguna;422s
-eurostat_indicadores;OK;389;2015;2025;series completas;6s
+mites_regulacion_empleo;OK;19036;2026-01-01;2026-10-01;10 meses;3s
+fundae_formacion;OK;21076;2004;2025;19 series actualizadas hoy, 0 de cargas anteriores · notas de fecha de los Excel: ninguna;195s
+eurostat_indicadores;OK;389;2015;2025;series completas;5s
