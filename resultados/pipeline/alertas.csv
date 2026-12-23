@@ -1,5 +1,4 @@
 tipo;indicador;territorio;periodo;valor;referencia;mensaje;nivel
-novedad;fact_cpd_actividad;;2026-10-01;;;Nuevo periodo 2026-10-01 (antes: 2026-09-01);novedad
 carga;ss_afiliacion;;;;;No actualizada en esta carga: HTTPError: HTTP Error 404: Not Found · se usa la última carga buena (2026-12-17 13:37 UTC);aviso
 carga;ss_afiliacion;;;;;Desactualizada más de 3 días: última carga buena el 2026-12-17;aviso
 carga;ss_incapacidad_temporal;;;;;No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC);aviso

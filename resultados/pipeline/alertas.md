@@ -1,4 +1,4 @@
-# Alertas RRHH 360 · 2026-12-22 14:27 UTC
+# Alertas RRHH 360 · 2026-12-23 14:09 UTC
 
 ## Avisos
 
@@ -19,10 +19,6 @@
 - **ss_incapacidad_temporal** · Desactualizada más de 3 días: última carga buena el 2026-12-18
 - **ss_it_detalle** · No actualizada en esta carga: ValueError: no se encuentran las páginas 'Ejercicio AAAA' de incapacidad temporal · se usa la última carga buena (2026-12-18 13:08 UTC)
 - **ss_it_detalle** · Desactualizada más de 3 días: última carga buena el 2026-12-18
-
-## Datos nuevos
-
-- **fact_cpd_actividad** · Nuevo periodo 2026-10-01 (antes: 2026-09-01)
 
 ## Seguimiento
 
