@@ -1,5 +1,5 @@
 tabla;filas;desde;hasta;sin_territorio
-fact_sepe_paro_municipio;569299;2019-01-01;2026-11-01;0
+fact_sepe_paro_municipio;479859;2019-01-01;2026-11-01;0
 fact_sepe_contratos_municipio;764507;2019-01-01;2026-11-01;0
 fact_sepe_demandantes_municipio;764507;2019-01-01;2026-11-01;0
 fact_ss_afiliacion;1715844;2009-01-01;2026-11-01;0
