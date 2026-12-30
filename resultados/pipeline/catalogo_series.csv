@@ -3142,12 +3142,12 @@ tabla_id;medida;estadistico;situacion;sexo;edad;jornada;tamano_empresa;actividad
 70688;Media · Dato base;;;Mujeres;;;;;Trabajadores de los servicios de restauración, personales, protección y vendedores;;;;Euros;;C,N;19;2018-01-01;2018-01-01
 70688;Media · Dato base;;;Mujeres;;;;;Técnicos y profesionales científicos e intelectuales;;;;Euros;;N,C;19;2018-01-01;2018-01-01
 70688;Media · Dato base;;;Mujeres;;;;;"Técnicos; profesionales de apoyo";;;;Euros;;C,N;19;2018-01-01;2018-01-01
-76134;Variación anual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N;1;1970-02-01;2026-11-01
+76134;Variación anual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N;1;1970-02-01;2026-12-01
 76134;Variación en lo que va de año;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N;1;1970-02-01;2026-11-01
-76134;Variación mensual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N;1;1970-02-01;2026-11-01
-76140;Variación anual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N,C;20;1978-01-01;2026-11-01
+76134;Variación mensual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N;1;1970-02-01;2026-12-01
+76140;Variación anual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;N,C;20;1978-01-01;2026-12-01
 76140;Variación en lo que va de año;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;C,N;20;1978-01-01;2026-11-01
-76140;Variación mensual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;C,N;20;1978-01-01;2026-11-01
+76140;Variación mensual;;;;;;;;;;;Grupos ECOICOP: Índice general;Tasas;;C,N;20;1978-01-01;2026-12-01
 79285;Valor absoluto;;Ocupados;Ambos sexos;;;;Agricultura;;Doble nacionalidad;;;Personas;Miles;N;1;2026-01-01;2026-07-01
 79285;Valor absoluto;;Ocupados;Ambos sexos;;;;Agricultura;;Española;;;Personas;Miles;N;1;2026-01-01;2026-07-01
 79285;Valor absoluto;;Ocupados;Ambos sexos;;;;Agricultura;;Extranjera: América Latina;;;Personas;Miles;N;1;2026-01-01;2026-07-01
